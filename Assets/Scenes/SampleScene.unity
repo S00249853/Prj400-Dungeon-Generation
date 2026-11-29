@@ -478,10 +478,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dungeon
   dungeonWidth: 100
   dungeonLength: 100
-  roomWidthMin: 10
-  roomLengthMin: 10
-  maxIterations: 7
+  roomWidthMin: 25
+  roomLengthMin: 25
+  maxIterations: 50
   corridorWidth: 5
+  roomBottomCornerModifier: 0.26
+  roomTopCornerModifier: 0.7
+  roomOffset: 1
   material: {fileID: 2100000, guid: 29161ab25a66afb4c9ad2a7b6259ae00, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
