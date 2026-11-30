@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Dungeon : MonoBehaviour
 {
@@ -18,9 +19,24 @@ public class Dungeon : MonoBehaviour
     List<Vector3Int> possibleDoorHorizontalPosition;
     List<Vector3Int> possibleWallHorizontalPosition;
     List<Vector3Int> possibleWallVerticalPosition;
+
+    public List<GameObject> entryPrefabs;
+    public List<GameObject> basicPrefabs;
+    public List<GameObject> enemyPrefabs;
+    public List<GameObject> treasurePrefabs;
+    public List<GameObject> bossPrefabs;
+
+    Dictionary<RoomType, List<GameObject>> roomFiller;
+
     public Material material;
     private void Start()
     {
+        roomFiller = new Dictionary<RoomType, List<GameObject>> {
+            {RoomType.Entry, entryPrefabs },
+            {RoomType.Basic, basicPrefabs},
+            {RoomType.Enemy, enemyPrefabs },
+            {RoomType.Treasure, treasurePrefabs },
+            {RoomType.Boss, bossPrefabs } };
         DungeonCreator();
     }
     public void DungeonCreator()
@@ -47,6 +63,18 @@ public class Dungeon : MonoBehaviour
             CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner);
         }
         CreateWalls(wallParent);
+        foreach (RoomNode node in listOfRooms)
+        {
+            FillRoom(node);
+        }
+    }
+    public void FillRoom(RoomNode node)
+    {
+        foreach (GameObject obj in roomFiller[node.roomType])
+        {
+            Vector3 pos = new Vector3(Random.Range(node.BottomLeftAreaCorner.x + .5f, node.TopRightAreaCorner.x - .5f), 0, Random.Range(node.BottomLeftAreaCorner.y + 0.5f, node.TopRightAreaCorner.y - 0.5f));
+            Instantiate(obj, pos, Quaternion.identity);
+        }
     }
 
     private void CreateWalls(GameObject wallParent)

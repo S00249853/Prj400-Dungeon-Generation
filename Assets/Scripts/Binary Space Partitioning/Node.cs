@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class Node
+public abstract class Node 
 {
     private List<Node> children;
 
