@@ -1,3 +1,6 @@
+
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Dungeon : MonoBehaviour
@@ -9,13 +12,19 @@ public class Dungeon : MonoBehaviour
     public float roomTopCornerModifier;
     [Range(0, 2)]
     public int roomOffset;
+    public GameObject wallVertical, wallHorizontal;
+    List<Vector3Int> possibleDoorVerticalPosition;
+    List<Vector3Int> possibleDoorHorizontalPosition;
+    List<Vector3Int> possibleWallHorizontalPosition;
+    List<Vector3Int> possibleWallVerticalPosition;
     public Material material;
     private void Start()
     {
         DungeonCreator();
     }
-    private void DungeonCreator()
+    public void DungeonCreator()
     {
+        DestroyAllChildren();
         DungeonGenerator generator = new DungeonGenerator(dungeonWidth, dungeonLength);
         var listOfRooms = generator.CalculateDungeon(maxIterations
             ,roomWidthMin
@@ -24,10 +33,34 @@ public class Dungeon : MonoBehaviour
             ,roomTopCornerModifier
             ,roomOffset
             ,corridorWidth);
+        GameObject wallParent = new GameObject("WallParent");
+        wallParent.transform.parent = transform;
+        possibleDoorVerticalPosition = new List<Vector3Int>();
+        possibleDoorHorizontalPosition = new List<Vector3Int>();
+        possibleWallHorizontalPosition = new List<Vector3Int>();
+        possibleWallVerticalPosition = new List<Vector3Int>();
         for (int i = 0; i < listOfRooms.Count; i++)
         {
             CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner);
         }
+        CreateWalls(wallParent);
+    }
+
+    private void CreateWalls(GameObject wallParent)
+    {
+        foreach (var wallPosition in possibleWallHorizontalPosition)
+        {
+            CreateWall(wallParent, wallPosition, wallHorizontal);
+        }
+        foreach (var wallPosition in possibleWallVerticalPosition)
+        {
+            CreateWall(wallParent, wallPosition, wallVertical);
+        }
+    }
+
+    private void CreateWall(GameObject wallParent, Vector3Int wallPosition, GameObject wallPrefab)
+    {
+        Instantiate(wallPrefab, wallPosition, Quaternion.identity, wallParent.transform);
     }
 
     private void CreateMesh(Vector2 bottomLeftCorner, Vector2 topRightCorner)
@@ -71,6 +104,53 @@ public class Dungeon : MonoBehaviour
         dungeonFloor.transform.localScale = Vector3.one;
         dungeonFloor.GetComponent<MeshFilter>().mesh = mesh;
         dungeonFloor.GetComponent<MeshRenderer>().material = material;
+        dungeonFloor.transform.parent = transform;
+
+        for (int row = (int)BottomLeftCorner.x; row < (int)BottomRightCorner.x; row++)
+        {
+            var wallPosition = new Vector3(row, 0, BottomLeftCorner.z);
+            AddWallPositionToList(wallPosition, possibleWallHorizontalPosition, possibleDoorHorizontalPosition);
+        }
+        for (int row = (int)TopLeftCorner.x; row < (int)TopRightCorner.x; row++ )
+        {
+            var wallPosition = new Vector3(row, 0, TopRightCorner.z);
+            AddWallPositionToList(wallPosition, possibleWallHorizontalPosition, possibleDoorHorizontalPosition);
+        }    
+        for(int col = (int)BottomLeftCorner.z; col < (int)TopLeftCorner.z; col++ )
+        {
+            var wallPosition = new Vector3(BottomLeftCorner.x, 0, col);
+            AddWallPositionToList(wallPosition, possibleWallVerticalPosition, possibleDoorVerticalPosition);
+        }
+        for (int col = (int)BottomRightCorner.z; col < (int)TopRightCorner.z; col++)
+        {
+            var wallPosition = new Vector3(BottomRightCorner.x, 0, col);
+            AddWallPositionToList(wallPosition, possibleWallVerticalPosition, possibleDoorVerticalPosition);
+        }
+
     }
 
+    private void AddWallPositionToList(Vector3 wallPosition, List<Vector3Int> wallList, List<Vector3Int> doorList)
+    {
+        Vector3Int point = Vector3Int.CeilToInt(wallPosition);
+        if (wallList.Contains(point))
+        {
+            doorList.Add(point);
+            wallList.Remove(point);
+        }
+        else
+        {
+            wallList.Add(point);
+        }
+    }
+
+    private void DestroyAllChildren()
+    {
+        while(transform.childCount != 0)
+        {
+            foreach(Transform item in transform)
+            {
+                DestroyImmediate(item.gameObject);
+            }
+        }
+    }
 }

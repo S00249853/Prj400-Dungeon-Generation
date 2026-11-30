@@ -74,7 +74,7 @@ internal class CorridorNode : Node
                 leftStructure.BottomRightAreaCorner,
                 child.TopLeftAreaCorner,
                 child.BottomLeftAreaCorner
-                ) != -1).ToList();
+                ) != -1).OrderBy(child => child.BottomRightAreaCorner.x).ToList();
 
         if(possibleNeighboursInRightStructureList.Count <= 0)
         {
