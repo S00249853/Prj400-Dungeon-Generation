@@ -13,6 +13,7 @@ public class Dungeon : MonoBehaviour
     [Range(0, 2)]
     public int roomOffset;
     public GameObject wallVertical, wallHorizontal;
+    public GameObject door;
     List<Vector3Int> possibleDoorVerticalPosition;
     List<Vector3Int> possibleDoorHorizontalPosition;
     List<Vector3Int> possibleWallHorizontalPosition;
@@ -32,7 +33,9 @@ public class Dungeon : MonoBehaviour
             ,roomBottomCornerModifier
             ,roomTopCornerModifier
             ,roomOffset
-            ,corridorWidth);
+            ,corridorWidth
+            ,door
+            ,this.transform);
         GameObject wallParent = new GameObject("WallParent");
         wallParent.transform.parent = transform;
         possibleDoorVerticalPosition = new List<Vector3Int>();
@@ -104,6 +107,7 @@ public class Dungeon : MonoBehaviour
         dungeonFloor.transform.localScale = Vector3.one;
         dungeonFloor.GetComponent<MeshFilter>().mesh = mesh;
         dungeonFloor.GetComponent<MeshRenderer>().material = material;
+        dungeonFloor.GetComponent<MeshCollider>();
         dungeonFloor.transform.parent = transform;
 
         for (int row = (int)BottomLeftCorner.x; row < (int)BottomRightCorner.x; row++)
@@ -143,7 +147,7 @@ public class Dungeon : MonoBehaviour
         }
     }
 
-    private void DestroyAllChildren()
+    public void DestroyAllChildren()
     {
         while(transform.childCount != 0)
         {

@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -19,6 +20,7 @@ internal class CorridorNode : Node
     private Node node2;
     private int corridorWidth;
     private int modifierDistanceFromWall = 1;
+    public Orientation orientation;
 
     public CorridorNode(Node node1, Node node2, int corridorWidth) : base(null)
     {
@@ -50,6 +52,7 @@ internal class CorridorNode : Node
 
     private void ProcessRoomInRelationRightOrLeft(Node node1, Node node2)
     {
+        orientation = Orientation.Horizontal;
         Node leftStructure = null;
         List<Node> leftStructureChildren = StructureHelper.TraverseGraphToExtractLowestLeafs(node1);
         Node rightStructure = null;
@@ -64,7 +67,7 @@ internal class CorridorNode : Node
         {
             int maxX = sortedLeftStructure[0].TopRightAreaCorner.x;
             sortedLeftStructure = sortedLeftStructure.Where(children => Math.Abs(maxX - children.TopRightAreaCorner.x) < 10).ToList();
-            int index = UnityEngine.Random.Range(0, sortedLeftStructure.Count);   
+            int index = Random.Range(0, sortedLeftStructure.Count);   
             leftStructure = sortedLeftStructure[index];
         }
 
@@ -130,6 +133,7 @@ internal class CorridorNode : Node
 
     private void ProcessRoomInRelationUpOrDown(Node node1, Node node2)
     {
+        orientation = Orientation.Vertical;
         Node bottomStructure = null;
         List<Node> structureBottomChildren = StructureHelper.TraverseGraphToExtractLowestLeafs(node1);
         Node topStructure = null;

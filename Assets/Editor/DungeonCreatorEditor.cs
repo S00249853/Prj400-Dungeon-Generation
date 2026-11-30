@@ -12,5 +12,9 @@ public class DungeonCreatorEditor : Editor
         {
             dungeon.DungeonCreator();
         }
+        if (GUILayout.Button("Clear Dungeon"))
+        {
+            dungeon.DestroyAllChildren();
+        }
     }
 }
