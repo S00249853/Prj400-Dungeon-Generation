@@ -17,7 +17,7 @@ public class DungeonGenerator : MonoBehaviour
         this.dungeonLength = dungeonLength;
     }
 
-    public List<Node> CalculateDungeon(int maxIterations, int roomWidthMin, int roomLengthMin, float roomBottomCornerModifier, float roomTopCornerModifier, int roomOffset, int corridorWidth, GameObject door, Transform transform)
+    public List<Node> CalculateDungeon(int maxIterations, int roomWidthMin, int roomLengthMin, float roomBottomCornerModifier, float roomTopCornerModifier, int roomOffset, int corridorWidth, GameObject door, float height, Transform transform)
     {
         BinarySpacePartitioner bsp = new BinarySpacePartitioner(dungeonWidth, dungeonLength);
         allNodesCollection = bsp.PrepareNodesCollection(maxIterations, roomWidthMin, roomLengthMin);
@@ -33,13 +33,13 @@ public class DungeonGenerator : MonoBehaviour
         {
             if (corridor.orientation == Orientation.Horizontal)
             {
-              GameObject newDoor = Instantiate(door, new Vector3((corridor.BottomLeftAreaCorner.x + corridor.TopRightAreaCorner.x) / 2, 0, (corridor.BottomLeftAreaCorner.y + corridor.TopRightAreaCorner.y) / 2), Quaternion.identity);
+              GameObject newDoor = Instantiate(door, new Vector3((corridor.BottomLeftAreaCorner.x + corridor.TopRightAreaCorner.x) / 2, height, (corridor.BottomLeftAreaCorner.y + corridor.TopRightAreaCorner.y) / 2), Quaternion.identity);
                 newDoor.transform.localScale = new Vector3(newDoor.transform.localScale.x, newDoor.transform.localScale.y, corridorWidth);
                 newDoor.transform.parent = transform;
             }
             else
             {
-                GameObject newDoor = Instantiate(door, new Vector3((corridor.BottomLeftAreaCorner.x + corridor.TopRightAreaCorner.x) / 2, 0, (corridor.BottomLeftAreaCorner.y + corridor.TopRightAreaCorner.y) / 2), Quaternion.identity);
+                GameObject newDoor = Instantiate(door, new Vector3((corridor.BottomLeftAreaCorner.x + corridor.TopRightAreaCorner.x) / 2, height, (corridor.BottomLeftAreaCorner.y + corridor.TopRightAreaCorner.y) / 2), Quaternion.identity);
                 newDoor.transform.localScale = new Vector3(corridorWidth, newDoor.transform.localScale.y, newDoor.transform.localScale.z);
                 newDoor.transform.parent = transform;
             }

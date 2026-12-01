@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -43,15 +44,29 @@ public class Dungeon : MonoBehaviour
     {
         DestroyAllChildren();
         DungeonGenerator generator = new DungeonGenerator(dungeonWidth, dungeonLength);
-        var listOfRooms = generator.CalculateDungeon(maxIterations
-            ,roomWidthMin
-            ,roomLengthMin
-            ,roomBottomCornerModifier
-            ,roomTopCornerModifier
-            ,roomOffset
-            ,corridorWidth
-            ,door
-            ,this.transform);
+        var listOfRooms = generator.CalculateDungeon(
+            maxIterations,
+            roomWidthMin,
+            roomLengthMin,
+            roomBottomCornerModifier,
+            roomTopCornerModifier,
+            roomOffset,
+            corridorWidth,
+            door,
+            0,
+            this.transform);
+        this.transform.position = new Vector3(0, 10, 0);
+        var listOfRooms2 = generator.CalculateDungeon(
+            maxIterations, 
+            roomWidthMin,
+            roomLengthMin,
+            roomBottomCornerModifier,
+            roomTopCornerModifier,
+            roomOffset,
+            corridorWidth,
+            door,
+            10,
+            this.transform);
         GameObject wallParent = new GameObject("WallParent");
         wallParent.transform.parent = transform;
         possibleDoorVerticalPosition = new List<Vector3Int>();
@@ -60,19 +75,29 @@ public class Dungeon : MonoBehaviour
         possibleWallVerticalPosition = new List<Vector3Int>();
         for (int i = 0; i < listOfRooms.Count; i++)
         {
-            CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner);
+            CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner, 0);
+        }
+        for (int i = 0; i < listOfRooms2.Count; i++)
+        {
+            CreateMesh(listOfRooms2[i].BottomLeftAreaCorner, listOfRooms2[i].TopRightAreaCorner, 10);
         }
         CreateWalls(wallParent);
-        foreach (RoomNode node in listOfRooms)
+        List<RoomNode> rooms1 = listOfRooms.OfType<RoomNode>().ToList();
+        List<RoomNode> rooms2 = listOfRooms2.OfType<RoomNode>().ToList();
+        foreach (RoomNode node in rooms1)
         {
-            FillRoom(node);
+            FillRoom(node, 0.52f);
+        }
+        foreach (RoomNode node in rooms2)
+        {
+            FillRoom(node, 10.52f);
         }
     }
-    public void FillRoom(RoomNode node)
+    public void FillRoom(RoomNode node, float height)
     {
         foreach (GameObject obj in roomFiller[node.roomType])
         {
-            Vector3 pos = new Vector3(Random.Range(node.BottomLeftAreaCorner.x + .5f, node.TopRightAreaCorner.x - .5f), 0, Random.Range(node.BottomLeftAreaCorner.y + 0.5f, node.TopRightAreaCorner.y - 0.5f));
+            Vector3 pos = new Vector3(Random.Range(node.BottomLeftAreaCorner.x + .5f, node.TopRightAreaCorner.x - .5f), height, Random.Range(node.BottomLeftAreaCorner.y + 0.5f, node.TopRightAreaCorner.y - 0.5f));
             Instantiate(obj, pos, Quaternion.identity);
         }
     }
@@ -94,12 +119,12 @@ public class Dungeon : MonoBehaviour
         Instantiate(wallPrefab, wallPosition, Quaternion.identity, wallParent.transform);
     }
 
-    private void CreateMesh(Vector2 bottomLeftCorner, Vector2 topRightCorner)
+    private void CreateMesh(Vector2 bottomLeftCorner, Vector2 topRightCorner, float height)
     {
-        Vector3 BottomLeftCorner = new Vector3(bottomLeftCorner.x, 0, bottomLeftCorner.y);
-        Vector3 BottomRightCorner = new Vector3(topRightCorner.x, 0, bottomLeftCorner.y);
-        Vector3 TopLeftCorner = new Vector3(bottomLeftCorner.x, 0, topRightCorner.y);
-        Vector3 TopRightCorner = new Vector3(topRightCorner.x, 0, topRightCorner.y);
+        Vector3 BottomLeftCorner = new Vector3(bottomLeftCorner.x, height, bottomLeftCorner.y);
+        Vector3 BottomRightCorner = new Vector3(topRightCorner.x, height, bottomLeftCorner.y);
+        Vector3 TopLeftCorner = new Vector3(bottomLeftCorner.x, height, topRightCorner.y);
+        Vector3 TopRightCorner = new Vector3(topRightCorner.x, height, topRightCorner.y);
 
         Vector3[] vertices = new Vector3[]
         {
@@ -140,22 +165,22 @@ public class Dungeon : MonoBehaviour
 
         for (int row = (int)BottomLeftCorner.x; row < (int)BottomRightCorner.x; row++)
         {
-            var wallPosition = new Vector3(row, 0, BottomLeftCorner.z);
+            var wallPosition = new Vector3(row, height, BottomLeftCorner.z);
             AddWallPositionToList(wallPosition, possibleWallHorizontalPosition, possibleDoorHorizontalPosition);
         }
         for (int row = (int)TopLeftCorner.x; row < (int)TopRightCorner.x; row++ )
         {
-            var wallPosition = new Vector3(row, 0, TopRightCorner.z);
+            var wallPosition = new Vector3(row, height, TopRightCorner.z);
             AddWallPositionToList(wallPosition, possibleWallHorizontalPosition, possibleDoorHorizontalPosition);
         }    
         for(int col = (int)BottomLeftCorner.z; col < (int)TopLeftCorner.z; col++ )
         {
-            var wallPosition = new Vector3(BottomLeftCorner.x, 0, col);
+            var wallPosition = new Vector3(BottomLeftCorner.x, height, col);
             AddWallPositionToList(wallPosition, possibleWallVerticalPosition, possibleDoorVerticalPosition);
         }
         for (int col = (int)BottomRightCorner.z; col < (int)TopRightCorner.z; col++)
         {
-            var wallPosition = new Vector3(BottomRightCorner.x, 0, col);
+            var wallPosition = new Vector3(BottomRightCorner.x, height, col);
             AddWallPositionToList(wallPosition, possibleWallVerticalPosition, possibleDoorVerticalPosition);
         }
 
