@@ -458,7 +458,7 @@ Transform:
   m_GameObject: {fileID: 1696720057}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.73457, y: 9.33448, z: -2.60791}
+  m_LocalPosition: {x: 0, y: 10, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -482,12 +482,14 @@ MonoBehaviour:
   roomLengthMin: 20
   maxIterations: 50
   corridorWidth: 5
+  stairsCount: 3
   roomBottomCornerModifier: 0
   roomTopCornerModifier: 1
   roomOffset: 1
   wallVertical: {fileID: 207170007631316303, guid: 140a01ac328de4843970799c5eeca8d9, type: 3}
   wallHorizontal: {fileID: 207170007631316303, guid: 140a01ac328de4843970799c5eeca8d9, type: 3}
   door: {fileID: 207170007631316303, guid: 140a01ac328de4843970799c5eeca8d9, type: 3}
+  stairs: {fileID: 7872089917564758266, guid: 09f1d97d81ebd6e45ac67e18139289b1, type: 3}
   entryPrefabs:
   - {fileID: 5734442847342715381, guid: 43caea72411788e4286ef0a9aae484fd, type: 3}
   basicPrefabs:

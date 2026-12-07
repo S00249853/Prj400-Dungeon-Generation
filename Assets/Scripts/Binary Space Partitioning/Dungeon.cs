@@ -3,11 +3,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.ProBuilder;
 using Random = UnityEngine.Random;
 
 public class Dungeon : MonoBehaviour
 {
-    public int dungeonWidth, dungeonLength, roomWidthMin, roomLengthMin, maxIterations, corridorWidth;
+    public int dungeonWidth, dungeonLength, roomWidthMin, roomLengthMin, maxIterations, corridorWidth, stairsCount;
     [Range(0.0f, 0.3f)]
     public float roomBottomCornerModifier;
     [Range(0.7f, 1.0f)]
@@ -15,7 +16,7 @@ public class Dungeon : MonoBehaviour
     [Range(0, 2)]
     public int roomOffset;
     public GameObject wallVertical, wallHorizontal;
-    public GameObject door;
+    public GameObject door, stairs;
     List<Vector3Int> possibleDoorVerticalPosition;
     List<Vector3Int> possibleDoorHorizontalPosition;
     List<Vector3Int> possibleWallHorizontalPosition;
@@ -84,6 +85,19 @@ public class Dungeon : MonoBehaviour
         CreateWalls(wallParent);
         List<RoomNode> rooms1 = listOfRooms.OfType<RoomNode>().ToList();
         List<RoomNode> rooms2 = listOfRooms2.OfType<RoomNode>().ToList();
+        int noOfStairs = stairsCount;
+
+        foreach (RoomNode room1 in rooms1)
+        {
+            foreach(RoomNode room2 in rooms2)
+            {
+                if (stairsCount > 0)
+                {
+                    PlaceStairs(room1, room2);
+                }
+            }
+        }
+
         foreach (RoomNode node in rooms1)
         {
             FillRoom(node, 0.52f);
@@ -99,6 +113,22 @@ public class Dungeon : MonoBehaviour
         {
             Vector3 pos = new Vector3(Random.Range(node.BottomLeftAreaCorner.x + .5f, node.TopRightAreaCorner.x - .5f), height, Random.Range(node.BottomLeftAreaCorner.y + 0.5f, node.TopRightAreaCorner.y - 0.5f));
             Instantiate(obj, pos, Quaternion.identity);
+        }
+    }
+
+    public void PlaceStairs(RoomNode bottom, RoomNode top)
+    {
+        Vector2Int point = StructureHelper.PointWithinTwoBounds(bottom.BottomLeftAreaCorner, bottom.TopRightAreaCorner, top.BottomLeftAreaCorner, top.TopRightAreaCorner, 15, 15);
+        Vector2Int check = new Vector2Int(0, 0);
+
+        if (point == check)
+        {
+            return;
+        }
+        else
+        {
+            Instantiate(stairs, new Vector3(point.x, 0, point.y), Quaternion.identity);
+            stairsCount--;
         }
     }
 
@@ -153,6 +183,7 @@ public class Dungeon : MonoBehaviour
         mesh.vertices = vertices;
         mesh.uv = uvs;
         mesh.triangles = triangles;
+        
 
         GameObject dungeonFloor = new GameObject("Mesh"+bottomLeftCorner, typeof(MeshFilter), typeof(MeshRenderer));
 

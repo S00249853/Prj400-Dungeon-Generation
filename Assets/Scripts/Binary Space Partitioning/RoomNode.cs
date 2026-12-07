@@ -15,6 +15,7 @@ public enum RoomType
 public class RoomNode : Node
 {
     public RoomType roomType;
+
     public RoomNode(Vector2Int bottomLeftAreaCorner, Vector2Int topRightAreaCorner, Node parentNode, int index) : base(parentNode)
     {
         BottomLeftAreaCorner = bottomLeftAreaCorner;
