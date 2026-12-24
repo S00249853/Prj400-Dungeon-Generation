@@ -76,27 +76,27 @@ public class Dungeon : MonoBehaviour
         possibleWallVerticalPosition = new List<Vector3Int>();
         for (int i = 0; i < listOfRooms.Count; i++)
         {
-            CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner, 0);
+            CreateMesh(listOfRooms[i].BottomLeftAreaCorner, listOfRooms[i].TopRightAreaCorner, 0, 0);
         }
         for (int i = 0; i < listOfRooms2.Count; i++)
         {
-            CreateMesh(listOfRooms2[i].BottomLeftAreaCorner, listOfRooms2[i].TopRightAreaCorner, 10);
+            CreateMesh(listOfRooms2[i].BottomLeftAreaCorner, listOfRooms2[i].TopRightAreaCorner, 10, 10);
         }
         CreateWalls(wallParent);
         List<RoomNode> rooms1 = listOfRooms.OfType<RoomNode>().ToList();
         List<RoomNode> rooms2 = listOfRooms2.OfType<RoomNode>().ToList();
         int noOfStairs = stairsCount;
 
-        foreach (RoomNode room1 in rooms1)
-        {
-            foreach(RoomNode room2 in rooms2)
-            {
-                if (stairsCount > 0)
-                {
-                    PlaceStairs(room1, room2);
-                }
-            }
-        }
+        //foreach (RoomNode room1 in rooms1)
+        //{
+        //    foreach(RoomNode room2 in rooms2)
+        //    {
+        //        if (stairsCount > 0)
+        //        {
+        //            PlaceStairs(room1, room2);
+        //        }
+        //    }
+        //}
 
         foreach (RoomNode node in rooms1)
         {
@@ -115,6 +115,11 @@ public class Dungeon : MonoBehaviour
             Instantiate(obj, pos, Quaternion.identity);
         }
     }
+
+    //public void MakeStairsList(RoomNode bottom, RoomNode top)   Return to this later
+    //{
+
+    //}
 
     public void PlaceStairs(RoomNode bottom, RoomNode top)
     {
@@ -149,12 +154,12 @@ public class Dungeon : MonoBehaviour
         Instantiate(wallPrefab, wallPosition, Quaternion.identity, wallParent.transform);
     }
 
-    private void CreateMesh(Vector2 bottomLeftCorner, Vector2 topRightCorner, float height)
+    private void CreateMesh(Vector2 bottomLeftCorner, Vector2 topRightCorner, float height1, float height2)
     {
-        Vector3 BottomLeftCorner = new Vector3(bottomLeftCorner.x, height, bottomLeftCorner.y);
-        Vector3 BottomRightCorner = new Vector3(topRightCorner.x, height, bottomLeftCorner.y);
-        Vector3 TopLeftCorner = new Vector3(bottomLeftCorner.x, height, topRightCorner.y);
-        Vector3 TopRightCorner = new Vector3(topRightCorner.x, height, topRightCorner.y);
+        Vector3 BottomLeftCorner = new Vector3(bottomLeftCorner.x, height1, bottomLeftCorner.y);
+        Vector3 BottomRightCorner = new Vector3(topRightCorner.x, height2, bottomLeftCorner.y);
+        Vector3 TopLeftCorner = new Vector3(bottomLeftCorner.x, height1, topRightCorner.y);
+        Vector3 TopRightCorner = new Vector3(topRightCorner.x, height2, topRightCorner.y);
 
         Vector3[] vertices = new Vector3[]
         {
@@ -196,22 +201,22 @@ public class Dungeon : MonoBehaviour
 
         for (int row = (int)BottomLeftCorner.x; row < (int)BottomRightCorner.x; row++)
         {
-            var wallPosition = new Vector3(row, height, BottomLeftCorner.z);
+            var wallPosition = new Vector3(row, height1, BottomLeftCorner.z);
             AddWallPositionToList(wallPosition, possibleWallHorizontalPosition, possibleDoorHorizontalPosition);
         }
         for (int row = (int)TopLeftCorner.x; row < (int)TopRightCorner.x; row++ )
         {
-            var wallPosition = new Vector3(row, height, TopRightCorner.z);
+            var wallPosition = new Vector3(row, height1, TopRightCorner.z);
             AddWallPositionToList(wallPosition, possibleWallHorizontalPosition, possibleDoorHorizontalPosition);
         }    
         for(int col = (int)BottomLeftCorner.z; col < (int)TopLeftCorner.z; col++ )
         {
-            var wallPosition = new Vector3(BottomLeftCorner.x, height, col);
+            var wallPosition = new Vector3(BottomLeftCorner.x, height1, col);
             AddWallPositionToList(wallPosition, possibleWallVerticalPosition, possibleDoorVerticalPosition);
         }
         for (int col = (int)BottomRightCorner.z; col < (int)TopRightCorner.z; col++)
         {
-            var wallPosition = new Vector3(BottomRightCorner.x, height, col);
+            var wallPosition = new Vector3(BottomRightCorner.x, height1, col);
             AddWallPositionToList(wallPosition, possibleWallVerticalPosition, possibleDoorVerticalPosition);
         }
 
