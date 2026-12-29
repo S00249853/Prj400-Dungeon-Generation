@@ -2,19 +2,26 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
-//[RequireComponent(typeof(PlayerCamera))]
+[RequireComponent(typeof(PlayerCamera))]
 [RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(PlayerAttack))]
+[RequireComponent(typeof(PlayerMagic))]
+
 public class PlayerController : MonoBehaviour
 {
     private PlayerInput playerInput;
     private PlayerCamera playerCamera;
     private PlayerMovement playerMovement;
+    private PlayerAttack playerAttack;
+    private PlayerMagic playerMagic;
 
     private void Awake()
     {
         playerInput = GetComponent<PlayerInput>();
         playerMovement = GetComponent<PlayerMovement>();
         playerCamera = GetComponent<PlayerCamera>();
+        playerAttack = GetComponent<PlayerAttack>();
+        playerMagic = GetComponent<PlayerMagic>();
     }
 
     private void OnEnable()
@@ -34,6 +41,8 @@ public class PlayerController : MonoBehaviour
 
         playerInput.actions["Move"].performed += playerMovement.OnMove;
         playerInput.actions["Move"].canceled += playerMovement.OnMove;
+        playerInput.actions["Attack"].performed += playerAttack.OnAttack;
+        playerInput.actions["Magic"].performed += playerMagic.OnMagic;
 
         playerInput.actions["Look"].performed += playerCamera.OnLook;
     }
@@ -45,6 +54,8 @@ public class PlayerController : MonoBehaviour
 
         playerInput.actions["Move"].performed -= playerMovement.OnMove;
         playerInput.actions["Move"].canceled -= playerMovement.OnMove;
+        playerInput.actions["Attack"].performed -= playerAttack.OnAttack;
+        playerInput.actions["Magic"].performed -= playerMagic.OnMagic;
 
         playerInput.actions["Look"].performed -= playerCamera.OnLook;
     }

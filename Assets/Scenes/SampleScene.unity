@@ -128,7 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 97105799}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: WeaponAttachPoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162,7 +162,7 @@ GameObject:
   - component: {fileID: 330585545}
   - component: {fileID: 330585544}
   - component: {fileID: 330585547}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Main Camera
   m_TagString: MainCamera
   m_Icon: {fileID: 0}
@@ -481,7 +481,9 @@ GameObject:
   - component: {fileID: 1066195205}
   - component: {fileID: 1066195204}
   - component: {fileID: 1066195203}
-  m_Layer: 0
+  - component: {fileID: 1066195209}
+  - component: {fileID: 1066195208}
+  m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -599,7 +601,7 @@ MonoBehaviour:
   playerCamera: {fileID: 330585545}
   HorizontalSensitivity: 3
   VerticalSensitivity: 3
-  IsCursorVisible: 1
+  IsCursorVisible: 0
 --- !u!114 &1066195204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -681,6 +683,32 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1066195208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066195198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d29d80deeeb83684bb9a0fcaf878be7c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMagic
+  _spellOrb: {fileID: 3050521809007819988, guid: 71f8005f023ccf645b40140d2f83069b, type: 3}
+  _cameraTransform: {fileID: 330585546}
+--- !u!114 &1066195209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1066195198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b1456dc8c3c7d4f8d69d0a8353eb35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
 --- !u!1 &1664776070
 GameObject:
   m_ObjectHideFlags: 0
