@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Health : MonoBehaviour
+public class Health : MonoBehaviour, IDamagable
 {
     [SerializeField] int _maxHealth;
     int _currentHealth;
@@ -13,10 +13,19 @@ public class Health : MonoBehaviour
     void Heal(int amount)
     {
         _currentHealth += amount;
+        if (_currentHealth > _maxHealth)
+        {
+            _currentHealth = _maxHealth;
+        }
     }
 
-    void Hurt(int damage)
+    public void ApplyDamage(int damage)
     {
-        _currentHealth -= damage;
+       _currentHealth -= damage;
+
+        if (_currentHealth <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 }

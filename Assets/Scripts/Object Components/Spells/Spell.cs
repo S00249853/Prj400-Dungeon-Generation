@@ -1,17 +1,32 @@
+using System;
+using UnityEditor.Timeline;
 using UnityEngine;
 
 public class Spell : MonoBehaviour
 {
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public Vector3 Velocity;
+
+    [SerializeField] int _damage;
+    Rigidbody _rb;
+
+    private void Awake()
     {
-        
+        _rb = GetComponent<Rigidbody>();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnCollisionEnter(Collision collision)
     {
-        
+        IDamagable health;
+        if (collision.gameObject.TryGetComponent<IDamagable>(out health))
+        {
+            health.ApplyDamage(_damage);
+        }
+
+        Destroy(this.gameObject);
+    }
+
+    private void Update()
+    {
+        _rb.linearVelocity = (Velocity.normalized * 7);
     }
 }

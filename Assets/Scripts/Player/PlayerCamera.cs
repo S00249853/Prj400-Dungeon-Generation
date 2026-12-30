@@ -16,7 +16,7 @@ public class PlayerCamera : MonoBehaviour
 
     private void Awake()
     {
-        Cursor.visible = IsCursorVisible;
+        Cursor.lockState = CursorLockMode.Locked;
     }
     public void OnLook(InputAction.CallbackContext obj)
     {

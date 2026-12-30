@@ -14,8 +14,8 @@ public class PlayerMagic : MonoBehaviour
     private void UseSpell()
     {
         Instantiate(_spellOrb, _cameraTransform.position, Quaternion.identity);
-        Rigidbody rb = _spellOrb.GetComponent<Rigidbody>();
-        rb.AddForce(_cameraTransform.forward, ForceMode.Acceleration);
+        Spell spell = _spellOrb.GetComponent<Spell>();
+        spell.Velocity = _cameraTransform.forward; 
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
