@@ -28,12 +28,9 @@ public class WaveFunctionCollapse1stAttempt : MonoBehaviour
                 TileNode tile = ReturnRandomTile(validTiles);
                 tile.x = i;
                 tile.y = j;
+                tilemap.SetTile(new Vector3Int(i, j), tile.baseTile);
                 tiles.Add(tile);
             }
-        }
-        foreach (TileNode tile in tiles)
-        {
-            tilemap.SetTile(new Vector3Int(tile.x, tile.y), tile.baseTile);
         }
     }
 
